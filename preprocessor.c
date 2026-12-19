@@ -6,26 +6,6 @@
 /* Implemented in file_inclusion.c; kept internal to this project. */
 char *expand_includes_from_path(const char *input_path);
 
-static char *read_all(FILE *fp)
-{
-    size_t used = 0, capacity = 1024;
-    char *data = malloc(capacity);
-    int ch;
-
-    if (!data) return NULL;
-    while ((ch = fgetc(fp)) != EOF) {
-        if (used + 2 > capacity) {
-            capacity *= 2;
-            char *tmp = realloc(data, capacity);
-            if (!tmp) { free(data); return NULL; }
-            data = tmp;
-        }
-        data[used++] = (char)ch;
-    }
-    data[used] = '\0';
-    return data;
-}
-
 int preprocess_file(const char *input_path, const char *output_path)
 {
     char *included, *without_comments, *processed;

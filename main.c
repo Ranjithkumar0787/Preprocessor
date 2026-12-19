@@ -3,44 +3,35 @@
 #include <stdlib.h>
 #include <string.h>
 
-static void print_usage(const char *program)
-{
-    fprintf(stderr, "Usage: %s <input.c> [output.i]\n", program);
-}
-
 int main(int argc, char *argv[])
 {
-    const char *input_path;
-    const char *output_path;
-    char default_output[1024];
+    char output[100];
+    char filename[100];
+    char *dot;
+    const char *base;
 
-    if (argc < 2 || argc > 3) {
-        print_usage(argv[0]);
-        return EXIT_FAILURE;
+    if (argc != 2)
+    {
+        printf("Usage: %s input.c\n", argv[0]);
+        return 1;
     }
 
-    input_path = argv[1];
+    base = strrchr(argv[1], '/');
+    base = (base == NULL) ? argv[1] : base + 1;
 
-    if (argc == 3) {
-        output_path = argv[2];
-    } else {
-        const char *base = strrchr(input_path, '/');
-        base = base ? base + 1 : input_path;
+    strcpy(filename, base);
 
-        if (snprintf(default_output, sizeof(default_output),
-                     "output/%s.i", base) >= (int)sizeof(default_output)) {
-            fprintf(stderr, "Error: input filename is too long.\n");
-            return EXIT_FAILURE;
-        }
-        output_path = default_output;
-    }
+    dot = strrchr(filename, '.');
+    if (dot != NULL)
+        *dot = '\0';
 
-    if (preprocess_file(input_path, output_path) != 0) {
-        return EXIT_FAILURE;
-    }
+    sprintf(output, "output/%s.i", filename);
 
-    printf("Preprocessing completed successfully.\n");
-    printf("Output generated: %s\n", output_path);
-    return EXIT_SUCCESS;
+    if (preprocess_file(argv[1], output) != 0)
+        return 1;
+
+    printf("Preprocessing completed successfully!\n");
+    printf("Output file: %s\n", output);
+
+    return 0;
 }
-

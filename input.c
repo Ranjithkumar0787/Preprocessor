@@ -1,13 +1,10 @@
 #include <stdio.h>
 #include "myheader.h"
 
-// Object-like macro
-#define SIZE 10
-
-// Function-like macro
-#define SQUARE(x) ((x) * (x))
-
-#define ENABLE_FEATURE
+int add_numbers(int a, int b)
+{
+    return a + b;
+}
 
 int main(void)
 {
@@ -26,4 +23,3 @@ int main(void)
 
     return 0;
 }
-
