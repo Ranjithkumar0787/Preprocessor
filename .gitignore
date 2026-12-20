@@ -1,0 +1,14 @@
+# Vim temporary files
+*.swp
+*.swo
+*~
+
+# Object files
+*.o
+
+# Executable files
+exe
+analyzer
+
+# Temporary files
+*.tmp
